@@ -197,7 +197,25 @@ adb_reconnect() {
 list_of() { sed 's/#.*//; s/[[:space:]]*$//' "$1" | awk 'NF'; }
 # Compare on the first field: list entries carry trailing spaces after comments
 # are stripped, and an exact match would silently fail to protect anything.
-protected_by_policy() { list_of "$(fos never-disable.txt)" | awk '{print $1}' | grep -qx "$1"; }
+protected_by_policy() {
+  list_of "$(fos never-disable.txt)" | awk '{print $1}' | grep -qx "$1" && return 0
+  local t
+  for t in "${TV_ONLY_PKGS[@]}"; do
+    [[ $1 == "$t" ]] && is_tv && return 0
+  done
+  return 1
+}
+
+# A Fire TV Edition television (not a stick): it has hardware TV inputs (HDMI ports,
+# antenna tuner) registered with the TV input framework. On these the Live TV packages
+# are what makes the antenna and the HDMI inputs work, so they are never touched.
+TV_ONLY_PKGS=(com.amazon.tv.livetv com.amazon.franktvinput com.amazon.tifobserver)
+is_tv() {
+  if [[ -z ${IS_TV:-} ]]; then
+    if dev dumpsys tv_input | grep -q '/HW[0-9]'; then IS_TV=1; else IS_TV=0; fi
+  fi
+  [[ $IS_TV == 1 ]]
+}
 
 # App name for a package, from data/apps.txt. Names may contain spaces, so match
 # the package anywhere in the line and keep whatever precedes it.

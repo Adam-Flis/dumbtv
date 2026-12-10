@@ -62,7 +62,8 @@ com.amazon.wha.mediabrowserservice
 # --- OTA helpers (the real updater is protected, see protected.txt) ---
 com.amazon.tv.forcedotaupdater.v2
 
-# --- live TV: a stick has no tuner (on Fire TV Edition TVs these stay) ---
+# --- live TV: a stick has no tuner. On Fire TV Edition TVs (hardware inputs found,
+#     lib.sh is_tv) these are skipped automatically: they run the antenna and HDMI inputs ---
 com.amazon.tv.livetv                   # fire os 6: "Live" guide only, no tuner on a stick
 com.amazon.franktvinput                # fire os 6
 com.amazon.tifobserver                 # fire os 6

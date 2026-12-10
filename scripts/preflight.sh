@@ -43,10 +43,11 @@ note "remove $(list_of "$(fos user-apps.txt)" | wc -l | tr -d ' ') third-party a
 note "deny background work + data to $(list_of "$(fos protected.txt)" | wc -l | tr -d ' ') protected packages"
 note "apply $(list_of "$(fos settings.txt)" | wc -l | tr -d ' ') privacy settings"
 note "install a DNS filter that blocks Amazon telemetry, Alexa and the OTA servers"
-note "replace the home screen with dumbtv home (this repo's own launcher, no internet access)"
+note "replace the home screen with dumbtv home (this repo's own launcher; internet only for the optional weather)"
 note "reboot twice (about 5 minutes)"
 
 step "not touched, ever"
+is_tv && note "this is a Fire TV television: Live TV, the antenna and the HDMI inputs are kept"
 note "/system (dm-verity), the bootloader, the launcher package itself, settings, TV input, device control, Bluetooth pairing"
 note "see ${DATA#$ROOT/}/$(basename "$(dirname "$(fos never-disable.txt)")")/never-disable.txt"
 
