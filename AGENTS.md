@@ -78,7 +78,8 @@ adb shell getprop ro.product.manufacturer </dev/null   # Amazon
 adb shell getprop ro.build.version.sdk </dev/null      # 25 = Fire OS 6, 28 = Fire OS 7, 30 = Fire OS 8
 ```
 
-Stop on anything but Amazon with SDK 25 or 28, and say why.
+Stop on anything but Amazon with SDK 25 or 28, and say why. (`install.sh` also refuses these itself, with nothing
+changed, unless `DUMBTV_FORCE=1`; don't set that for the user.)
 
 ### Step 4: install
 
@@ -128,7 +129,7 @@ Easiest: the user sets them on the TV in Options (sliders button). Tell them whe
 
 | Want | On the TV |
 |---|---|
-| Favorites | end of the Favorites row › Edit favorites |
+| Favorites | **Add favorites** tile on first run; later end of the Favorites row › Edit favorites |
 | Weather | Options › Weather: on, then enter the ZIP code |
 | Screen saver | Options › Screen saver: start after 1-15 min, Sleep after saver 15 min-2 h, Adjust overlay |
 | Night mode | Options › Night: schedule, start, end, dim |
