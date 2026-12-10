@@ -5,6 +5,7 @@ report/
 dumbtv.conf
 launcher/build/
 launcher/*.keystore
+launcher/*.keystore.pass
 video/
 __pycache__/
 *.pyc

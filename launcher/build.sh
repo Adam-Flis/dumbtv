@@ -20,9 +20,15 @@ source ./sdk.sh
 [[ ${SKIP_TESTS:-} == 1 ]] || MIN_SDK=$MIN_SDK ./test.sh
 
 if [[ ! -f $KEYSTORE ]]; then
+  if [[ -z ${DUMBTV_KEYPASS:-} ]]; then
+    # a random password per key, kept next to it (both gitignored; back up both)
+    KEYPASS=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+    (umask 077; printf '%s' "$KEYPASS" > "$KEYSTORE.pass")
+  fi
   "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$KEYSTORE" -alias home -keyalg RSA -keysize 2048 \
     -validity 10000 -storepass "$KEYPASS" -keypass "$KEYPASS" -dname "CN=dumbtv home" >/dev/null
-  echo "created signing key $KEYSTORE (keep it: updates must be signed with the same key)"
+  echo "created signing key $KEYSTORE and its password file $KEYSTORE.pass"
+  echo "  (keep both: updates must be signed with the same key)"
 fi
 
 # assets/ (the screen saver's default pictures) is packed as-is when present

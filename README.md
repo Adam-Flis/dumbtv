@@ -157,8 +157,9 @@ screen saver in apps: allowed
 home: dumbtv (Keeper, no accessibility; sdk 25)
 ```
 
-The first run also says `created signing key .../launcher/release.keystore`. **Keep a copy of
-that file** somewhere safe: every future update has to be signed with it.
+The first run also says `created signing key .../launcher/release.keystore` and its password
+file `release.keystore.pass`. **Keep a copy of both files** somewhere safe and private: every
+future update has to be signed with them, and anyone who has them could sign a fake update.
 
 If it stops with an `error:` line instead, see [If something goes wrong](#if-something-goes-wrong).
 
@@ -223,8 +224,8 @@ adb connect TV-IP:5555
 Settings, favorites and photos stay. Use the same computer (or the same `release.keystore`): Android
 refuses an update signed with a different key.
 
-Downloaded the ZIP instead of using `git`? Download the new ZIP, copy `launcher/release.keystore`
-from the old folder into the new one, then run `./launcher/install.sh` from the new folder.
+Downloaded the ZIP instead of using `git`? Download the new ZIP, copy `launcher/release.keystore` and
+`launcher/release.keystore.pass` from the old folder into the new one, then run `./launcher/install.sh` from the new folder.
 
 ## Undo
 

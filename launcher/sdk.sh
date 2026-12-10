@@ -35,4 +35,8 @@ export JAVA_HOME
 
 # the signing key every APK from this folder shares (updates must keep the same key)
 KEYSTORE=${DUMBTV_KEYSTORE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/release.keystore}
-KEYPASS=${DUMBTV_KEYPASS:-dumbtvhome}
+# Its password: DUMBTV_KEYPASS, else release.keystore.pass (made with a new key, random), else the
+# old fixed default for keys made before that file existed.
+if [[ -n ${DUMBTV_KEYPASS:-} ]]; then KEYPASS=$DUMBTV_KEYPASS
+elif [[ -f $KEYSTORE.pass ]]; then KEYPASS=$(cat "$KEYSTORE.pass")
+else KEYPASS=dumbtvhome; fi
