@@ -343,7 +343,9 @@ public final class InputScreen extends Activity {
     /**
      * The sound. The TV's input service plays at volume 0 until the app showing it says
      * otherwise, the way Live TV does: take the audio focus and set the input's volume.
+     * The pre-Android 8 calls: Fire OS 6 has nothing newer, and they still work on later versions.
      */
+    @SuppressWarnings("deprecation")
     private void sound() {
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         if (am != null) am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
@@ -362,6 +364,7 @@ public final class InputScreen extends Activity {
     };
 
     @Override
+    @SuppressWarnings("deprecation") // abandonAudioFocus: see sound()
     protected void onStop() {
         super.onStop();
         // left for Home or another app: close, so pressing Home never brings the input back
