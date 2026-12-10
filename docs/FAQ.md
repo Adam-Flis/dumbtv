@@ -1,3 +1,8 @@
+> **Upstream's debloat FAQ, kept for reference.** This fork is about the home screen: start with
+> the [README](../README.md). **Don't run `scripts/all.sh` or `scripts/debloat.sh` on a Fire TV
+> television you can't factory-reset.** Answers below about the launcher describe upstream's
+> version; this fork's uses the internet for the optional weather (see README › Privacy).
+
 # FAQ
 
 **Is this legal?**
@@ -81,10 +86,10 @@ the `min_futurity=0` alarm setting was reset — re-run `scripts/launcher.sh`. S
 **Why your own launcher instead of Projectivy?**
 Projectivy is closed source and requests the advertising ID, ad attribution,
 install referrer, internet access and package install/delete. A home screen needs
-none of that. dumbtv home (`launcher/`) is 45 KB, has no internet permission, and
-uses about half the RAM. Check it yourself: `aapt2 dump permissions dumbtv-home.apk`
-prints three, usage access, boot and task order, each with `maxSdkVersion='27'`,
-so only Fire OS 6 grants them and Fire OS 7/8 see none.
+none of that. dumbtv home (`launcher/`) is open source and asks only for what its
+features use. In this fork that includes internet for the optional weather and
+TV listings for the antenna; `aapt2 dump permissions dumbtv-home.apk` lists them,
+and README › What it changes on the TV explains each.
 
 **Something broke. How do I undo it?**
 `./scripts/restore.sh`. It re-enables packages, clears app-ops and network rules,
@@ -94,7 +99,8 @@ uninstalled from `/data` come back from the store.
 **Can this brick my TV?**
 The scripts never write to `/system`, never remount, never touch the bootloader
 and never disable the launcher, settings, input switching, device control or
-Bluetooth pairing. `data/fireos/never-disable.txt` is enforced by the script. The
+Bluetooth pairing (and, in this fork, Live TV and the HDMI inputs on a Fire TV television,
+or the screen reader's voices). `data/fireos/never-disable.txt` is enforced by the script. The
 realistic failure mode is a boot that lands on Amazon's home screen — annoying,
 not fatal.
 
@@ -102,7 +108,7 @@ not fatal.
 The script downloads three things on your computer at run time: the
 personalDNSfilter APK, the dumbtv home APK from this repo's release (checked
 against a pinned SHA-256), and a blocklist from the HaGeZi repository. The
-launcher itself has no internet permission. Nothing is uploaded. The TV downloads nothing for the filter — the
+launcher in this fork goes online only for the optional weather (Open-Meteo). Nothing is uploaded. The TV downloads nothing for the filter — the
 finished list is pushed to it — so the only traffic the filter creates is DNS
 lookups, exactly as before.
 

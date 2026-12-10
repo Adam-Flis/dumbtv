@@ -126,12 +126,12 @@ Just the launcher, without the rest of the pass:
 
 ```sh
 adb connect <tv-ip>:5555
-./launcher/install.sh            # downloads the release APK, checks it, installs it
+./launcher/install.sh            # this fork: builds from source (README step 2), installs it
 ```
 
-No Java or Android SDK needed: the APK comes from the
-[GitHub release](https://github.com/humblemuzzu/dumbtv/releases/latest), and its
-SHA-256 is pinned in `launcher/install.sh`. `--build` builds it from source instead.
+In this fork `install.sh` builds from source, so it needs Java and the Android SDK (README
+step 2). `--release` downloads upstream's prebuilt APK instead (checksum-verified), which has none
+of this fork's extras.
 Details, settings and how the HOME takeover works: `launcher/README.md`.
 
 ## Requirements

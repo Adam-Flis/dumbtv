@@ -1,6 +1,6 @@
 ---
 name: firetv-debloat
-description: Debloat an Amazon Fire TV over ADB and lock down its telemetry without root — disable ad/tracking/Alexa/OTA packages, deny background work to the protected ones, install an on-device DNS filter, and replace the home screen with the repo's own zero-permission launcher (dumbtv home). Use when asked to remove Amazon ads, tracking, bloatware or snooping from a Fire TV, or when a user wants a clean launcher on one. Not for Tizen, webOS or Roku, which expose no shell.
+description: Debloat an Amazon Fire TV over ADB and lock down its telemetry without root — disable ad/tracking/Alexa/OTA packages, deny background work to the protected ones, install an on-device DNS filter, and replace the home screen with the repo's own open-source launcher (dumbtv home). Use when asked to remove Amazon ads, tracking, bloatware or snooping from a Fire TV, or when a user wants a clean launcher on one. Not for Tizen, webOS or Roku, which expose no shell.
 ---
 
 # Fire TV debloat
