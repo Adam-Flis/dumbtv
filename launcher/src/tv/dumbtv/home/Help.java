@@ -98,7 +98,7 @@ final class Help {
                     try {
                         a.startActivity(FireSettings.all(a).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
                     } catch (RuntimeException e) {
-                        Ui.notice(a, "Could not open that", -1);
+                        Ui.notice(a, "That didn't open. Try again, or press Home.", -1);
                     }
                 }),
                 new Popup.Action("Cancel", null));

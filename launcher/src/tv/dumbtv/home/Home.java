@@ -1557,7 +1557,7 @@ public final class Home extends Activity {
         try {
             startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
         } catch (ActivityNotFoundException | SecurityException e) {
-            Ui.notice(this, "Could not open that", -1);
+            Ui.notice(this, "That didn't open. Try again, or press Home.", -1);
         }
     }
 
@@ -1603,7 +1603,8 @@ public final class Home extends Activity {
                         case HIDE:
                             Catalog.setShown(cfg, t.kind, t.item, false);
                             render(Catalog.APPS.equals(t.kind) ? apps : inputs);
-                            Ui.notice(this, "Hidden. App library brings it back.", Icons.LIBRARY);
+                            Ui.notice(this, Catalog.APPS.equals(t.kind) ? "Hidden. App library brings it back."
+                                    : "Hidden. Options › Home screen › Visible inputs brings it back.", Icons.LIBRARY);
                             break;
                         case FAV_ADD:
                             Catalog.setFavorite(cfg, t.item, true);

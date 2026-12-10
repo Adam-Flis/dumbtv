@@ -436,7 +436,7 @@ public final class Options extends Activity {
             runOnUiThread(() -> {
                 if (isFinishing()) return;
                 if (found.isEmpty()) {
-                    Ui.notice(this, "Could not find " + city, Icons.PARTLY);
+                    Ui.notice(this, "Couldn't find " + city + ". Check the 5 digits and try again.", Icons.PARTLY);
                 } else if (found.size() == 1) {
                     useCity(city, found.get(0));
                 } else {

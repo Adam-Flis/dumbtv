@@ -124,9 +124,9 @@ public final class InputScreen extends Activity {
                 boolean tuning = reason == TvInputManager.VIDEO_UNAVAILABLE_REASON_TUNING;
                 if (tuner) {
                     showNote(tuning ? "Tuning " + showing() + "…"
-                            : "No signal on " + showing() + ". Try another channel, or check the antenna.", 0);
+                            : "No signal on " + showing() + ". Try another channel, or check the antenna. Back goes home.", 0);
                 } else {
-                    showNote(tuning ? "Switching to " + name + "…" : "No signal on " + name + ". Is it turned on?", 0);
+                    showNote(tuning ? "Switching to " + name + "…" : "No signal on " + name + ". Is it turned on? Back goes home.", 0);
                 }
             }
 
