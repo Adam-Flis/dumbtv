@@ -48,7 +48,7 @@ this to the quick screen instead: ▲ ▼ change channel, OK lists the channels 
 
 **Change your favorites:** go to the end of the Favorites row and choose **Edit favorites**. Press OK on an app to add it or take it out.
 
-**Move or hide an app:** select it, press ☰ Menu, then choose Move, Rename or Hide. To bring hidden apps back, open Options › More › Reset tiles.
+**Move or hide an app:** select it, press ☰ Menu, then choose Move, Rename or Hide. To bring a hidden app back, open Options › Home screen › App library and check it again.
 
 **Change the order of the rows, or hide some:** Options › Home screen › Home screen layout. Press OK on a row to reorder it, ▲ ▼ to move it, OK to put it down. ◀ ▶ shows or hides a row.
 
@@ -68,4 +68,12 @@ this to the quick screen instead: ▲ ▼ change channel, OK lists the channels 
 4. **Everything is stuck:** restart the TV. Open the gear button, then Device & Software, then Restart. Or unplug the TV for 10 seconds.
 5. **You need Amazon's own home screen** (to buy or rent something, for example): go to Options › More › Amazon home screen. Press Home to come back.
 
+6. **The home screen keeps flashing or closing:** hold Home for 3 seconds and choose Settings. Go to Applications › Manage Installed Applications › dumbtv home › Force stop. Amazon's home screen shows until the TV restarts.
+
 Still stuck? Call whoever set up the TV. The settings live on the TV, so nothing is lost if it restarts.
+
+### Going back to Amazon's home screen for good (no computer needed)
+
+1. Open Options (the sliders button at the top of the home screen), then More › **Remove sleep timer permission** › Remove. The TV won't let the app be uninstalled until you do this.
+2. Hold Home for 3 seconds and choose **Settings**. Go to **Applications › Manage Installed Applications › dumbtv home › Uninstall**. Amazon's home screen comes back.
+3. Last resort, if nothing else works: **Settings › My Fire TV › Reset to Factory Defaults** (on some TVs it's under Device & Software). This erases everything on the TV: afterwards you sign in to Amazon and your apps again.
