@@ -88,11 +88,17 @@ if [[ $mode == undo ]]; then
   sh_ appops set $PKG GET_USAGE_STATS default >/dev/null 2>&1 || true
   # Fire TV's screensaver back to Amazon's (the timers stay as they are)
   sh_ pm revoke $PKG android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 || true
+  sh_ pm revoke $PKG android.permission.READ_TV_LISTINGS >/dev/null 2>&1 || true
+  sh_ dumpsys deviceidle whitelist -$PKG >/dev/null 2>&1 || true
+  # "Power on to": AmazonLiveTv borrows it for 3 s; never leave it on the tuner
+  if [[ $(sh_ settings get secure next_input_start | tr -d '\r') == tuner ]]; then
+    sh_ settings put secure next_input_start home
+  fi
   saver=$(sh_ settings get secure screensaver_components | tr -d '\r')
   if [[ $saver == *$PKG* ]]; then
     if installed com.amazon.ftv.screensaver; then
       sh_ settings put secure screensaver_components com.amazon.ftv.screensaver/.app.services.ScreensaverService
-    else
+    elif installed com.amazon.tv.launcher; then
       sh_ settings delete secure screensaver_components >/dev/null 2>&1 || true
     fi
   fi
@@ -100,6 +106,8 @@ if [[ $mode == undo ]]; then
   set_guard ""
   sh_ am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null
   echo "HOME handed back to Amazon's launcher (dumbtv home stays installed: adb uninstall $PKG)"
+  echo "note: Fire TV's screen saver and sleep times stay as Options last set them"
+  echo "  (change them in Fire TV's own Settings if you want different times)"
   exit 0
 fi
 
