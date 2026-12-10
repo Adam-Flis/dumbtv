@@ -22,6 +22,10 @@ Toshiba Fire TV Edition television (Fire OS 6.7). Setting it up takes about 30 m
 computer and a few copy-and-paste commands. Nothing on the TV is permanently changed: one command
 puts Amazon's home screen back.
 
+> **Only the home screen is needed.** Don't run anything in the `scripts/` folder: that is
+> upstream's separate debloat tool, and on a Fire TV *television* it can turn off Live TV, the
+> antenna and the HDMI inputs.
+
 > Using an AI assistant (Claude, ChatGPT, Copilot) to set this up? Point it at
 > [AGENTS.md](AGENTS.md). This README is for doing it yourself.
 
@@ -32,10 +36,13 @@ On the TV, open **Settings › My Fire TV › About** (on some models **Settings
 
 | Your TV | Works? |
 |---|---|
-| Fire TV Edition TV or Fire TV stick with **Fire OS 6** | Yes. This is what it was built and tested on. |
-| Fire TV with **Fire OS 7** | Should work. Upstream's home screen was built on Fire OS 7, but this fork's extras haven't been tested there. |
-| Fire TV with **Fire OS 8** | No. Fire OS 8 won't hand over the Home button. |
-| Google TV, Android TV, Samsung, LG, Roku, Vizio and others | No. See [docs/OTHER-TVS.md](docs/OTHER-TVS.md) for what is possible on those. |
+| Fire TV Edition TV or Fire TV stick with **Fire OS 6** | **Yes.** Built and tested on a Toshiba 43LF711U20. |
+| Fire TV with **Fire OS 7** | **Maybe.** Some Fire OS 7 updates block apps from taking over the Home button; `install.sh` checks and tells you. This fork's extras haven't been tested there. |
+| Fire TV with **Fire OS 8 or newer** (including Omni and other recent Fire TVs) | **No.** These won't hand over the Home button. |
+| Fire TV with **Fire OS 5**, or a **Vega OS** stick (Fire TV Stick 4K Select) | **No.** Too old, or can't run Android apps. |
+| Google TV, Android TV, Samsung, LG, Roku, Vizio and others | **No.** See [docs/OTHER-TVS.md](docs/OTHER-TVS.md) for what is possible on those. |
+
+`install.sh` checks the TV first and stops, changing nothing, if it isn't one that works.
 
 ## What you need
 
@@ -260,8 +267,12 @@ no account or key. With weather off it never connects to anything.
 - [launcher/README.md](launcher/README.md): how it works inside, the settings file, building
   and testing.
 - [docs/DEBLOAT.md](docs/DEBLOAT.md): upstream's separate debloat tool. **Not needed for the home
-  screen, and not safe on a Fire OS 6 television** (it disables the Live TV and HDMI inputs).
+  screen.** This fork makes it skip Live TV and the HDMI inputs on Fire TV televisions, but that
+  hasn't been tested on every model: don't run it on a TV you can't reset.
 
 MIT licence ([LICENSE](LICENSE)). The built-in photos are public domain
 ([credits](launcher/assets/photos/CREDITS.txt)); the Style fonts are under the SIL Open Font
 License ([licences](launcher/assets/fonts/LICENSES.txt)). Nothing here is Amazon code.
+
+Not affiliated with or endorsed by Amazon. Fire TV and Fire OS are trademarks of Amazon.com,
+Inc. or its affiliates.
