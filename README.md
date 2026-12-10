@@ -106,15 +106,15 @@ ADB is how the computer talks to the TV. It is off until you switch it on.
 
 ### 4. Find the TV's IP address
 
-On the TV: **Settings › My Fire TV › About › Network**. Write down the **IP Address**, which looks
-like `192.168.1.23`.
+On the TV: **Settings › My Fire TV › About › Network**. Write down the **IP Address**: four numbers
+with dots between them.
 
 ### 5. Connect the computer to the TV
 
-Put your TV's address in place of `192.168.1.23`:
+Type your TV's address in place of `TV-IP` (keep the `:5555`):
 
 ```sh
-adb connect 192.168.1.23:5555
+adb connect TV-IP:5555
 ```
 
 The TV shows **"Allow USB debugging?"**. Tick **Always allow from this computer** and choose
@@ -201,7 +201,7 @@ Turn ADB debugging on, then:
 ```sh
 cd dumbtv
 git pull
-adb connect 192.168.1.23:5555
+adb connect TV-IP:5555
 ./launcher/install.sh
 ```
 
