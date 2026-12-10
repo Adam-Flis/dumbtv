@@ -44,6 +44,7 @@ find src "$WORK/gen" -name '*.java' > "$WORK/sources.txt"
 
 find "$WORK/classes" -name '*.class' > "$WORK/classes.txt"
 "$BT/d8" --release --min-api "$MIN_SDK" --lib "$JAR" --output "$WORK" @"$WORK/classes.txt"
+command -v zip >/dev/null || { echo "error: zip not found — Linux/WSL: sudo apt install zip" >&2; exit 1; }
 (cd "$WORK" && zip -q -X app.apk classes.dex)
 
 "$BT/zipalign" -f -p 4 "$WORK/app.apk" "$WORK/aligned.apk"
