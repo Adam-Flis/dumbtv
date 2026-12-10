@@ -133,12 +133,8 @@ public final class Options extends Activity {
             Guard.amazon(this);
             finish();
         }));
-        list.addView(only(action("Remove sleep timer permission", () -> {
-            Sleep.set(this, 0);
-            Sleep.release(this);
-            Ui.notice(this, "Sleep timer permission removed", Icons.TIMER);
-            refresh();
-        }), () -> Sleep.allowed(this)));
+        list.addView(only(action("Remove sleep timer permission", this::removeSleepPermission),
+                () -> Sleep.allowed(this)));
 
         section("Help", Icons.HELP);
         // shown only when it needs fixing: when it works there is nothing to say
@@ -662,6 +658,20 @@ public final class Options extends Activity {
                 // Cancel first: it has the focus, so a stray OK changes nothing
                 new Popup.Action("Cancel", null),
                 new Popup.Action("Reset", () -> cfg.removePrefix("name.", "apps.", "inputs.")));
+    }
+
+    private void removeSleepPermission() {
+        Popup.message(this, "Remove the sleep timer permission?",
+                "Only needed before uninstalling this app. The sleep timer then stops working"
+                + " until it is set up again from a computer.",
+                // Cancel first: it has the focus, so a stray OK changes nothing
+                new Popup.Action("Cancel", null),
+                new Popup.Action("Remove", () -> {
+                    Sleep.set(this, 0);
+                    Sleep.release(this);
+                    Ui.notice(this, "Sleep timer permission removed", Icons.TIMER);
+                    refresh();
+                }));
     }
 
     private int dp(float v) {
