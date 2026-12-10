@@ -106,6 +106,28 @@ fi
 # The release APK is built for Android 9+. Fire OS 6 (Android 7.1) gets a build from source.
 dev_sdk=$(sh_ getprop ro.build.version.sdk | tr -d '\r')
 case $dev_sdk in ''|*[!0-9]*) dev_sdk=28 ;; esac
+
+# Only Fire TV (Amazon's home screen present) on Fire OS 6 or 7 can hand HOME to this app.
+# Stop before changing any setting anywhere else. DUMBTV_FORCE=1 skips this check.
+unsupported() {
+  echo "error: $1" >&2
+  echo "  nothing was changed on the TV. See README.md › Which TVs work." >&2
+  echo "  (to install anyway, at your own risk: DUMBTV_FORCE=1 $0 ${1:-})" >&2
+  exit 1
+}
+if [[ ${DUMBTV_FORCE:-} != 1 ]]; then
+  if ! installed com.amazon.tv.launcher; then
+    maker=$(sh_ getprop ro.product.manufacturer | tr -d '\r')
+    unsupported "this is not a Fire TV (${maker:-unknown maker}, Android sdk $dev_sdk): it has no Amazon home screen to replace"
+  fi
+  if [[ $dev_sdk -lt 25 ]]; then
+    unsupported "Fire OS 5 or older (sdk $dev_sdk) is not supported; Fire OS 6 is the oldest that works"
+  elif [[ $dev_sdk -eq 26 || $dev_sdk -eq 27 ]]; then
+    unsupported "Android sdk $dev_sdk is not a Fire OS version this app knows how to take HOME on"
+  elif [[ $dev_sdk -ge 30 ]]; then
+    unsupported "Fire OS 8 or newer (sdk $dev_sdk) blocks apps from taking over the Home button"
+  fi
+fi
 if [[ $dev_sdk -lt 28 ]]; then
   [[ $mode == release ]] && echo "Fire OS 6 (sdk $dev_sdk): the release APK needs Android 9, building from source"
   mode=build
