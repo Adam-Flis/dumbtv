@@ -72,15 +72,23 @@ if [[ $SDK -lt 28 ]] && present dnsfilter.android; then
   acmd pm disable-user --user 0 dnsfilter.android >/dev/null 2>&1
   note "personalDNSfilter disabled (Fire OS 6 would start it again at boot)"
 fi
-acmd settings put secure enabled_accessibility_services "" >/dev/null 2>&1
-acmd settings put secure accessibility_enabled 0 >/dev/null 2>&1
+# dumbtv home: give HOME back the launcher's own way (drops its device admin, Keeper, grants
+# and accessibility hook only). Never clear every accessibility service: that would turn
+# off VoiceView or anything else the viewer relies on.
+if present tv.dumbtv.home; then
+  if [[ $DRY_RUN == 1 ]]; then
+    note "[dry-run] would run launcher/install.sh --undo"
+  else
+    ADB_SERIAL=$SERIAL "$ROOT/launcher/install.sh" --undo || note "launcher/install.sh --undo failed; run it by hand"
+  fi
+fi
 alarms=$(restore_value global alarm_manager_constants "")
 if [[ -n $alarms && $alarms != null && $alarms != *min_futurity=0* ]]; then
   acmd settings put global alarm_manager_constants "$alarms" >/dev/null 2>&1
 else
   acmd settings delete global alarm_manager_constants >/dev/null 2>&1
 fi
-note "always_on_vpn_app cleared, accessibility hook detached, alarm timing restored (apps stay installed)"
+note "always_on_vpn_app cleared, dumbtv home's hooks removed, alarm timing restored (apps stay installed)"
 
 step "settings"
 while read -r ns key value; do
@@ -92,5 +100,5 @@ done < <(list_of "$(fos settings.restore.txt)" | sed 's/ = / /')
 
 [[ $DRY_RUN == 1 ]] && { note "[dry-run] done"; exit 0; }
 reboot_wait
-note "restored. dumbtv home and personalDNSfilter are still installed; remove them in"
-note "Settings > Applications if you want them gone too."
+note "restored. dumbtv home and personalDNSfilter are still installed; remove them with"
+note "adb uninstall tv.dumbtv.home  (or Settings > Applications once install.sh --undo has run)."
