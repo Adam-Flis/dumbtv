@@ -94,6 +94,3 @@ com.android.bluetoothmidiservice       # fire os 6
 com.android.htmlviewer                 # fire os 6
 com.android.carrierconfig              # fire os 6: no SIM
 com.android.providers.calendar         # fire os 6
-com.ivona.orchestrator                 # fire os 6: text-to-speech (VoiceView reader)
-com.ivona.tts.oem                      # fire os 6
-com.svox.pico                          # fire os 6

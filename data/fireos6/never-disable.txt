@@ -33,3 +33,6 @@ com.android.permissioncontroller
 com.android.providers.settings
 com.android.providers.tv
 com.android.bluetooth
+com.ivona.orchestrator                 # text-to-speech: VoiceView screen reader voices
+com.ivona.tts.oem
+com.svox.pico
