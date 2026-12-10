@@ -80,6 +80,7 @@ Android's build tools and Java.
 brew install android-platform-tools openjdk@17
 brew install --cask android-commandlinetools
 export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
 yes | sdkmanager --licenses
 sdkmanager "platforms;android-25" "platforms;android-28" "build-tools;34.0.0"
 ```
@@ -87,19 +88,24 @@ sdkmanager "platforms;android-25" "platforms;android-28" "build-tools;34.0.0"
 **Linux / WSL** (Ubuntu or Debian):
 
 ```sh
-sudo apt install adb openjdk-17-jdk unzip
+sudo apt install adb openjdk-17-jdk zip unzip
 # Android command-line tools: download "Command line tools only" for Linux from
-# https://developer.android.com/studio#command-line-tools-only, then:
-mkdir -p ~/android-sdk/cmdline-tools && unzip commandlinetools-linux-*.zip -d ~/android-sdk/cmdline-tools
+# https://developer.android.com/studio#command-line-tools-only (it lands in Downloads), then:
+mkdir -p ~/android-sdk/cmdline-tools && unzip ~/Downloads/commandlinetools-linux-*.zip -d ~/android-sdk/cmdline-tools
 mv ~/android-sdk/cmdline-tools/cmdline-tools ~/android-sdk/cmdline-tools/latest
 export ANDROID_HOME=~/android-sdk
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
 $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-25" "platforms;android-28" "build-tools;34.0.0"
 ```
 
-On Linux, run `export ANDROID_HOME=~/android-sdk` again in any new terminal before step 6.
+On WSL, your Windows Downloads folder is `/mnt/c/Users/<your name>/Downloads`: use that path in
+the `unzip` line instead.
 
-Check it worked: `adb version` and `java -version` should both print a version.
+The `export` lines only last until you close the window. If you open a new Terminal later, run
+them again before step 6.
+
+Check it worked: `adb version` and `"$JAVA_HOME/bin/java" -version` should both print a version.
 
 ### 3. Turn on ADB debugging on the TV
 
@@ -164,13 +170,15 @@ Press **Home** on the remote. The new home screen should appear within a second.
 
 All of this is in **Options** (the sliders button at the top of the home screen):
 
-- **Favorites:** go to the end of the Favorites row and choose **Edit favorites**.
+- **Favorites:** choose the **Add favorites** tile (later it's **Edit favorites**, at the end of
+  the Favorites row).
 - **Weather:** Options › Weather. Turn it on and enter your ZIP code.
 - **Screen saver:** Options › Screen saver. Pick when it starts (1 to 15 minutes) and **Sleep
   after saver** (how long it runs before the TV turns off). **Adjust overlay** moves the clock and
   weather to any corner.
 - **Night mode:** Options › Night. Set the times and how dim.
-- **Options › Help:** every item should show a green dot. An amber one says what to do.
+- **Options › Help:** every item should show a green dot (Weather stays amber if you skipped it).
+  An amber one says what to do.
 
 ### 9. Optional: your own photos, and a backup
 
@@ -215,14 +223,17 @@ adb connect TV-IP:5555
 Settings, favorites and photos stay. Use the same computer (or the same `release.keystore`): Android
 refuses an update signed with a different key.
 
+Downloaded the ZIP instead of using `git`? Download the new ZIP, copy `launcher/release.keystore`
+from the old folder into the new one, then run `./launcher/install.sh` from the new folder.
+
 ## Undo
 
 ```sh
 ./launcher/install.sh --undo
 ```
 
-Home goes back to Amazon's home screen, Amazon's screensaver comes back, and the sleep timer
-permission is removed. The app stays installed but unused. To remove it completely afterwards:
+Home goes back to Amazon's home screen, Amazon's screensaver comes back, and the permissions the
+install gave (sleep timer, screen saver, TV listings) are removed. The app stays installed but unused. To remove it completely afterwards:
 
 ```sh
 adb uninstall tv.dumbtv.home
@@ -234,8 +245,10 @@ adb uninstall tv.dumbtv.home
 |---|---|
 | `adb devices` says `unauthorized` | Look at the TV, accept "Allow USB debugging?" and tick Always allow. |
 | `error: no TV connected` | Run `adb connect <ip>:5555` again. Check that ADB debugging is still on, the TV and computer are on the same Wi-Fi, and the IP address hasn't changed (step 4). |
-| `android.jar missing` or `no build-tools` | The Android tools aren't installed or can't be found: repeat step 2. On Linux, `export ANDROID_HOME=~/android-sdk` first. |
-| `no JDK found` | Repeat step 2 (Java 17). |
+| `android.jar missing`, `Android SDK not found` or `no build-tools` | The Android tools aren't installed or can't be found: repeat step 2, including its `export` lines. |
+| `no JDK found` or `JAVA_HOME: unbound variable` | Run the `export` lines from step 2 again (Java 17). |
+| `zip not found` | Linux/WSL: `sudo apt install zip`. |
+| `error: this is not a Fire TV` / `Fire OS 8 or newer` | This TV isn't supported (see [Will it work on my TV?](#will-it-work-on-my-tv)). Nothing was changed. |
 | `signed with a different key` | The TV has a copy built on another computer. The error lists three commands: back up the settings, uninstall, run `install.sh` again. |
 | Home opens Amazon's home screen | Run `./launcher/install.sh` again. Right after the TV starts, it can take a few seconds the first time. |
 | Options › Help says Sleep timer or Screen saver in apps "Needs setup" | Run `./launcher/install.sh` again with ADB debugging on. |
@@ -245,7 +258,8 @@ adb uninstall tv.dumbtv.home
 ## What it changes on the TV
 
 Everything here is undone by `install.sh --undo` (except the two idle timers, which stay at
-their last values; set them in Fire TV's own settings if you like):
+their last values; set them in Fire TV's own settings if you like). It also reads the TV's channel
+list (for the antenna) and asks Fire OS not to put it to sleep in the background:
 
 - **The Home button:** on Fire OS 6 a small background service (with "usage access") brings this
   home screen back whenever Amazon's appears. On Fire OS 7 it's an accessibility service and one
@@ -258,8 +272,8 @@ their last values; set them in Fire TV's own settings if you like):
 ## Privacy
 
 The home screen shows no ads, has no account and collects nothing. It only goes online for the
-weather: it sends your town's coordinates to [Open-Meteo](https://open-meteo.com), which needs
-no account or key. With weather off it never connects to anything.
+weather: it sends the ZIP code once to [Open-Meteo](https://open-meteo.com) to find your town, then
+only the town's coordinates. Open-Meteo needs no account or key. With weather off it never connects to anything.
 
 ## More
 
