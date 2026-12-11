@@ -549,8 +549,28 @@ public final class Home extends Activity {
             int cur = page.getScrollY();
             stop = Math.min(Math.max(cur, r.bottom + dp(40) - height), r.top - dp(56));
             if (r.top - at[0] < height / 2) stop = at[0];
+            else stop = lineStop(content, stop, r);
         }
         return Math.max(0, Math.min(range, stop));
+    }
+
+    /**
+     * Moves a scroll position inside the All apps grid down to the next grid line, so the top
+     * edge never cuts a line of tiles in half under the header. Leaves room for the focus lift;
+     * never past the focused tile's own line.
+     */
+    private int lineStop(View content, int stop, Rect focused) {
+        int lift = dp(20);
+        for (Row row : rows) {
+            if (!(row.strip instanceof Grid) || row.scroll.getVisibility() != View.VISIBLE) continue;
+            int best = -1;
+            for (int i = 0; i < row.strip.getChildCount(); i++) {
+                int top = topIn(row.strip.getChildAt(i), content) - lift;
+                if (top >= stop && top <= focused.top && (best < 0 || top < best)) best = top;
+            }
+            if (best >= 0) return best;
+        }
+        return stop;
     }
 
     /** Title top and strip bottom of each visible row, in {@code content}'s coordinates. */
