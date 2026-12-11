@@ -260,7 +260,7 @@ adb uninstall tv.dumbtv.home
 | `no JDK found` or `JAVA_HOME: unbound variable` | Run the `export` lines from step 2 again (Java 17). |
 | `zip not found` | Linux/WSL: `sudo apt install zip`. |
 | `error: this is not a Fire TV` / `Fire OS 8 or newer` | This TV isn't supported (see [Will it work on my TV?](#will-it-work-on-my-tv)). Nothing was changed. |
-| `signed with a different key` | The TV has a copy built on another computer. The error lists three commands: back up the settings, uninstall, run `install.sh` again. |
+| `signed with a different key` | The TV has a copy built on another computer. Back up the settings (`./launcher/tools/settings.sh backup`), run `./launcher/install.sh --undo`, then `adb uninstall tv.dumbtv.home`, then `./launcher/install.sh` and `./launcher/tools/settings.sh restore`. (The error lists these too.) |
 | Home opens Amazon's home screen | Run `./launcher/install.sh` again. Right after the TV starts, it can take a few seconds the first time. |
 | Options › Help says Sleep timer or Screen saver in apps "Needs setup" | Run `./launcher/install.sh` again with ADB debugging on. |
 | No weather | Options › Weather › Weather ZIP code: enter the ZIP code. Options › Help › Internet should be green. |

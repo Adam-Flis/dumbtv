@@ -163,8 +163,10 @@ case $out in
   *Success*) ;;
   *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
     echo "error: the installed dumbtv home was signed with a different key (release vs your own build)." >&2
-    echo "  back up your settings:  adb pull /sdcard/Android/data/$PKG/files/home.conf" >&2
-    echo "  then remove it:         adb uninstall $PKG    and run this again" >&2
+    echo "  back up your settings:  ./launcher/tools/settings.sh backup" >&2
+    echo "  then remove it:         ./launcher/install.sh --undo && adb uninstall $PKG" >&2
+    echo "  (--undo first: Android won't uninstall the app while it holds the sleep timer permission)" >&2
+    echo "  run ./launcher/install.sh again, then ./launcher/tools/settings.sh restore" >&2
     exit 1 ;;
   *) echo "error: adb install failed: $out" >&2; exit 1 ;;
 esac
