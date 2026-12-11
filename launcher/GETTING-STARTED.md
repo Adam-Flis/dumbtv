@@ -9,13 +9,14 @@ Lost? **Press Home on the remote.** It always brings you back here.
 
 - **Top left:** a greeting, the time and the date.
 - **Top right:** the weather now and for the next few hours (if it's turned on).
-- **Round buttons along the top**, from left to right:
+- **Round buttons along the top.** Press Up to reach them: each one then shows its name. From
+  left to right:
   - **Inputs:** switch to a cable box, game console or anything else plugged into the TV.
   - **Wi-Fi:** shows whether the TV is online. Press it to open the Wi-Fi settings.
   - **Moon:** turns night mode on or off. Night mode dims the screen in the evening.
   - **Stopwatch:** the sleep timer. The TV turns itself off after the time you pick.
   - **Sliders:** Options, for changing how this screen looks.
-  - **Gear:** Fire TV settings (network, apps, remotes and more).
+  - **Gear (TV settings):** Fire TV's own settings (network, apps, remotes and more).
 - **Favorites:** the row of apps you use most.
 - **Recently used:** the last few apps you opened.
 - **All apps:** everything installed on the TV.
@@ -65,7 +66,7 @@ this to the quick screen instead: ▲ ▼ change channel, OK lists the channels 
 1. **Press Home.** That fixes most things.
 2. **Open Options › Help.** A green dot next to an item means it's working. An amber dot means it needs attention; press OK on it to see what to do.
 3. **An app is stuck:** press Home, then open the app again.
-4. **Everything is stuck:** restart the TV. Open the gear button, then Device & Software, then Restart. Or unplug the TV for 10 seconds.
+4. **Everything is stuck:** restart the TV. Open TV settings (the gear button), then Device & Software, then Restart. Or unplug the TV for 10 seconds.
 5. **You need Amazon's own home screen** (to buy or rent something, for example): go to Options › More › Amazon home screen. Press Home to come back.
 
 6. **The home screen keeps flashing or closing:** hold Home for 3 seconds and choose Settings. Go to **Applications**, find **dumbtv** in the list, and choose **Force stop**. Amazon's home screen shows until the TV restarts.
