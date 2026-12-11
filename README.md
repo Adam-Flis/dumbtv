@@ -59,13 +59,13 @@ paste it and press Return. Lines starting with `#` are notes; you don't need to 
 ### 1. Get this project onto your computer
 
 ```sh
-git clone -b my-launcher https://github.com/Adam-Flis/dumbtv.git
+git clone https://github.com/Adam-Flis/dumbtv.git
 cd dumbtv
 ```
 
-No `git`? On the project's GitHub page, switch the branch menu (above the file list) to
-**my-launcher**, then choose **Code › Download ZIP**. Unzip it, type `cd ` (with a space) in
-Terminal, drag the unzipped folder onto the window and press Return.
+No `git`? On [the project's GitHub page](https://github.com/Adam-Flis/dumbtv) choose the green
+**Code** button › **Download ZIP**. Unzip it (the folder is called `dumbtv-main`), type `cd `
+(with a space) in Terminal, drag the unzipped folder onto the window and press Return.
 
 Every command below runs from inside this `dumbtv` folder.
 
@@ -111,6 +111,9 @@ Check it worked: `adb version` and `"$JAVA_HOME/bin/java" -version` should both 
 
 ADB is how the computer talks to the TV. It is off until you switch it on.
 
+On a Fire TV **television** the menu called **My Fire TV** below is named **Device & Software**:
+use that name wherever this guide says My Fire TV.
+
 1. On the TV: **Settings › My Fire TV › About**.
 2. Select the TV's name (the first line) and press OK **7 times**. A message says you're now a
    developer.
@@ -139,6 +142,10 @@ adb devices
 
 The list should end in `device`. If it says `unauthorized`, look at the TV and accept the
 prompt, then run `adb devices` again.
+
+If the list shows **more than one** line (an Android phone, an emulator from Android Studio),
+tell the scripts which one is the TV by putting this in front of each command in steps 6 and 9:
+`ADB_SERIAL=TV-IP:5555 ` (for example `ADB_SERIAL=TV-IP:5555 ./launcher/install.sh`).
 
 ### 6. Install the home screen
 
@@ -173,9 +180,11 @@ All of this is in **Options** (the sliders button at the top of the home screen)
 
 - **Favorites:** choose the **Add favorites** tile (later it's **Edit favorites**, at the end of
   the Favorites row).
-- **Weather:** Options › Weather. Turn it on and enter your ZIP code.
-- **Screen saver:** Options › Screen saver. Pick when it starts (1 to 15 minutes) and **Sleep
-  after saver** (how long it runs before the TV turns off). **Adjust overlay** moves the clock and
+- **Weather:** Options › Weather › **Weather ZIP code**. Enter your ZIP code; that turns the
+  weather on.
+- **Screen saver:** Options › Screen saver. It starts after 10 minutes unless you pick another
+  time (Off, or 1 to 15 minutes), and **Sleep after saver** sets how long it runs before the TV
+  turns off. **Adjust overlay** moves the clock and
   weather to any corner.
 - **Night mode:** Options › Night. Set the times and how dim.
 - **Options › Help:** every item should show a green dot (Weather stays amber if you skipped it).
@@ -245,6 +254,7 @@ adb uninstall tv.dumbtv.home
 | What you see | What to do |
 |---|---|
 | `adb devices` says `unauthorized` | Look at the TV, accept "Allow USB debugging?" and tick Always allow. |
+| `more than one device/emulator`, or the wrong device is used | Put `ADB_SERIAL=TV-IP:5555 ` in front of the command (step 5). |
 | `error: no TV connected` | Run `adb connect <ip>:5555` again. Check that ADB debugging is still on, the TV and computer are on the same Wi-Fi, and the IP address hasn't changed (step 4). |
 | `android.jar missing`, `Android SDK not found` or `no build-tools` | The Android tools aren't installed or can't be found: repeat step 2, including its `export` lines. |
 | `no JDK found` or `JAVA_HOME: unbound variable` | Run the `export` lines from step 2 again (Java 17). |
@@ -253,7 +263,7 @@ adb uninstall tv.dumbtv.home
 | `signed with a different key` | The TV has a copy built on another computer. The error lists three commands: back up the settings, uninstall, run `install.sh` again. |
 | Home opens Amazon's home screen | Run `./launcher/install.sh` again. Right after the TV starts, it can take a few seconds the first time. |
 | Options › Help says Sleep timer or Screen saver in apps "Needs setup" | Run `./launcher/install.sh` again with ADB debugging on. |
-| No weather | Options › Weather: turn it on and enter a ZIP code. Options › Help › Internet should be green. |
+| No weather | Options › Weather › Weather ZIP code: enter the ZIP code. Options › Help › Internet should be green. |
 | You need Amazon's own home screen once (to rent a movie, say) | Options › More › Amazon home screen. Press Home to come back. |
 
 ## What it changes on the TV
