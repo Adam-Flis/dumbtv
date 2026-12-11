@@ -91,12 +91,14 @@ final class Catalog {
     /**
      * Fire OS system screens that register a launcher entry but aren't apps anyone opens:
      * the profile screen ("Fire TV Profile UI"), Amazon's own home screen ("Home"; it has its
-     * own way back in Options › More), the screensaver, and the two "Downloads" file screens.
-     * They cluttered the Favorites picker and All apps.
+     * own way back in Options › More), the screensaver, the two "Downloads" file screens,
+     * "System Status Monitor" and Alexa's "What Should I Watch". They cluttered the Favorites
+     * picker and All apps.
      */
     static final Set<String> SYSTEM = new HashSet<>(java.util.Arrays.asList(
             "com.amazon.ftv.profilepicker", "com.amazon.tv.launcher", "com.amazon.ftv.screensaver",
-            "com.android.documentsui", "com.android.providers.downloads.ui"));
+            "com.android.documentsui", "com.android.providers.downloads.ui", "com.amazon.ssm",
+            "com.amazon.vizzini.ftvcds"));
 
     static List<Item> apps(Context c) {
         PackageManager pm = c.getPackageManager();
