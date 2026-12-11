@@ -225,7 +225,7 @@ The home screen and the screen saver run for weeks without a restart, so:
 | `src/.../Weather.java`, `Clock.java` | Open-Meteo forecast and ZIP lookup; time and date text |
 | `src/.../Sleep.java`, `Admin.java` | the sleep timer alarm; the device admin that turns the TV off |
 | `src/.../Help.java`, `FireSettings.java` | Help checks and remote guide; the Fire TV settings screens other apps may open |
-| `src/.../Guard.java` | the Fire OS 7/8 HOME takeover |
+| `src/.../Guard.java` | the Fire OS 7 HOME takeover |
 | `src/.../Keeper.java` | the Fire OS 6 HOME takeover (UsageStats + moveTaskToFront) |
 | `src/.../BootReceiver.java` | restarts the keeper after a boot or an update; re-arms the sleep timer |
 | `test/.../LogicTest.java`, `test.sh` | plain-JVM tests for pure logic (labels, row order, times, picture sizes, timers) |

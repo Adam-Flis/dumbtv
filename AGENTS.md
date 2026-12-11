@@ -113,10 +113,10 @@ A first run also prints `created signing key .../release.keystore and its passwo
 
 | `install.sh` says | Cause | Do |
 |---|---|---|
-| `no TV connected` | adb lost the TV | Step 3 again. |
-| `more than one device/emulator` | several adb devices | Set `ADB_SERIAL=<tv-ip>:5555` (rule 7). |
+| `no TV connected` | adb lost the TV, or adb sees several devices | Step 3 again; if `adb devices` lists several, set `ADB_SERIAL=<tv-ip>:5555` (rule 7). |
+| `dumbtv home is installed but not in front` | the TV was asleep | Ask the user to wake it, then run `install.sh` again once. |
 | `error: this is not a Fire TV` / `Fire OS 5 or older` / `Fire OS 8 or newer` / `sdk 26`/`27` | unsupported device | Nothing was changed. Say so; don't set `DUMBTV_FORCE`. |
-| `android.jar missing` / `Android SDK not found` / `no build-tools` / `no JDK 17 found` / `JAVA_HOME: unbound variable` / `zip not found` | tools missing or not on PATH in this shell | Step 1 (the `export` lines from README step 2 last only for one terminal). |
+| `android.jar missing` / `Android SDK not found` / `no build-tools` / `no JDK 17 found` / `zip not found` | tools missing or not on PATH in this shell | Step 1 (the `export` lines from README step 2 last only for one terminal). |
 | `signed with a different key` | the TV has a build from another key | With the user's OK: `./launcher/tools/settings.sh backup`, `./launcher/install.sh --undo` (releases the device admin; Android won't uninstall an active admin), `adb uninstall tv.dumbtv.home`, install again, `settings.sh restore`. |
 | `the Fire OS 6 home keeper did not start` | the service was refused | Run `install.sh` again once; then read `adb logcat -d \| grep -i keeper`. |
 | `Fire OS did not bind the HOME guard` | Fire OS 7 refused the accessibility service | Unsupported build: say so; `install.sh` already undid its changes. |
@@ -180,7 +180,8 @@ adb push home.conf /sdcard/Android/data/tv.dumbtv.home/files/home.conf
 coordinates of a ZIP code: `curl "https://geocoding-api.open-meteo.com/v1/search?name=<ZIP>&count=5&format=json"`,
 and confirm the town with the user when several countries match.
 
-Their own photos for the screen saver: `./launcher/tools/push-photos.sh <folder>`.
+Their own photos for the screen saver: `./launcher/tools/push-photos.sh <folder>` (macOS uses
+`sips`; Linux/WSL needs `sudo apt install imagemagick`).
 Save their settings: `./launcher/tools/settings.sh backup` (kept in `launcher/tools/backups/`,
 git-ignored).
 

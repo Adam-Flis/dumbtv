@@ -88,7 +88,7 @@ sdkmanager "platforms;android-25" "platforms;android-28" "build-tools;34.0.0"
 **Linux / WSL** (Ubuntu or Debian):
 
 ```sh
-sudo apt install adb openjdk-17-jdk zip unzip
+sudo apt update && sudo apt install -y adb openjdk-17-jdk zip unzip
 # Android command-line tools: download "Command line tools only" for Linux from
 # https://developer.android.com/studio#command-line-tools-only (it lands in Downloads), then:
 mkdir -p ~/android-sdk/cmdline-tools && unzip ~/Downloads/commandlinetools-linux-*.zip -d ~/android-sdk/cmdline-tools
@@ -186,7 +186,7 @@ All of this is in **Options** (the sliders button at the top of the home screen)
   time (Off, or 1 to 15 minutes), and **Sleep after saver** sets how long it runs before the TV
   turns off. **Adjust overlay** moves the clock and
   weather to any corner.
-- **Night mode:** Options › Night. Set the times and how dim.
+- **Night mode:** Options › Night. Turn **Night mode schedule** on, then set the times and how dim.
 - **Options › Help:** every item should show a green dot (Weather stays amber if you skipped it).
   An amber one says what to do.
 
@@ -197,6 +197,9 @@ The screen saver shows 12 built-in landscape photos until you add your own:
 ```sh
 ./launcher/tools/push-photos.sh ~/Pictures/TV
 ```
+
+On Linux/WSL install ImageMagick first (`sudo apt install -y imagemagick`); on WSL your Windows
+photos are under `/mnt/c/Users/<your name>/Pictures`.
 
 This resizes the photos on your computer and sends them to the TV. `--list` shows what's there and
 `--clear` goes back to the built-in ones.
@@ -254,10 +257,10 @@ adb uninstall tv.dumbtv.home
 | What you see | What to do |
 |---|---|
 | `adb devices` says `unauthorized` | Look at the TV, accept "Allow USB debugging?" and tick Always allow. |
-| `more than one device/emulator`, or the wrong device is used | Put `ADB_SERIAL=TV-IP:5555 ` in front of the command (step 5). |
-| `error: no TV connected` | Run `adb connect <ip>:5555` again. Check that ADB debugging is still on, the TV and computer are on the same Wi-Fi, and the IP address hasn't changed (step 4). |
+| `error: no TV connected` | Run `adb connect TV-IP:5555` again. Check that ADB debugging is still on, the TV and computer are on the same Wi-Fi, and the IP address hasn't changed (step 4). If `adb devices` shows more than one line, put `ADB_SERIAL=TV-IP:5555 ` in front of the command (step 5). |
+| `dumbtv home is installed but not in front` | The TV was asleep. Wake it with the remote and run `./launcher/install.sh` again. |
 | `android.jar missing`, `Android SDK not found` or `no build-tools` | The Android tools aren't installed or can't be found: repeat step 2, including its `export` lines. |
-| `no JDK found` or `JAVA_HOME: unbound variable` | Run the `export` lines from step 2 again (Java 17). |
+| `no JDK 17 found` | Run the `export` lines from step 2 again (Java 17). |
 | `zip not found` | Linux/WSL: `sudo apt install zip`. |
 | `error: this is not a Fire TV` / `Fire OS 8 or newer` | This TV isn't supported (see [Will it work on my TV?](#will-it-work-on-my-tv)). Nothing was changed. |
 | `signed with a different key` | The TV has a copy built on another computer. Back up the settings (`./launcher/tools/settings.sh backup`), run `./launcher/install.sh --undo`, then `adb uninstall tv.dumbtv.home`, then `./launcher/install.sh` and `./launcher/tools/settings.sh restore`. (The error lists these too.) |
