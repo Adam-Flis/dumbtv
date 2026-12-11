@@ -88,6 +88,16 @@ final class Catalog {
     private Catalog() {}
 
     /** Every launchable app, TV apps first; drawables are left for {@link #art}. */
+    /**
+     * Fire OS system screens that register a launcher entry but aren't apps anyone opens:
+     * the profile screen ("Fire TV Profile UI"), Amazon's own home screen ("Home"; it has its
+     * own way back in Options › More), the screensaver, and the two "Downloads" file screens.
+     * They cluttered the Favorites picker and All apps.
+     */
+    static final Set<String> SYSTEM = new HashSet<>(java.util.Arrays.asList(
+            "com.amazon.ftv.profilepicker", "com.amazon.tv.launcher", "com.amazon.ftv.screensaver",
+            "com.android.documentsui", "com.android.providers.downloads.ui"));
+
     static List<Item> apps(Context c) {
         PackageManager pm = c.getPackageManager();
         Map<String, Item> found = new LinkedHashMap<>();
@@ -104,7 +114,8 @@ final class Catalog {
         Intent query = new Intent(Intent.ACTION_MAIN).addCategory(category);
         for (ResolveInfo ri : pm.queryIntentActivities(query, 0)) {
             ActivityInfo ai = ri.activityInfo;
-            if (ai.packageName.equals(self) || found.containsKey(ai.packageName)) continue;
+            if (ai.packageName.equals(self) || found.containsKey(ai.packageName)
+                    || SYSTEM.contains(ai.packageName)) continue;
             Intent launch = new Intent(Intent.ACTION_MAIN).addCategory(category)
                     .setClassName(ai.packageName, ai.name);
             Item it = new Item(ai.packageName, ri.loadLabel(pm), launch);
