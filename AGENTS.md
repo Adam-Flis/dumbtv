@@ -18,16 +18,19 @@ own contract is [docs/DEBLOAT-AGENTS.md](docs/DEBLOAT-AGENTS.md).
    the TV. Installing, reading settings and taking screenshots need no warning.
 4. **Change TV settings only through `launcher/install.sh`.** Anything else (`settings put`,
    `pm grant`, `dpm`, `appops`, disabling packages) needs the user's explicit yes first.
-5. **Keep `launcher/release.keystore`.** Never delete, regenerate or commit it. Every update must
-   be signed with the same key, or Android refuses it and the user loses their settings.
+5. **Keep `launcher/release.keystore` and `launcher/release.keystore.pass`.** Never delete,
+   regenerate or commit them. Every update must be signed with the same key, or Android refuses
+   it and the user loses their settings.
 6. **Keep identifiers private.** IP addresses, serial numbers, Wi-Fi names and emails never go
    in a commit, an issue or a shared screenshot.
-7. **One TV at a time.** If `adb devices` lists several, set `ADB_SERIAL=<serial>` for every
-   command and script.
+7. **One TV at a time.** If `adb devices` lists several (a phone, an Android Studio emulator),
+   set `ADB_SERIAL=<tv-ip>:5555` for every command and script.
 8. **In scripts, give `adb shell` an empty stdin** (`adb shell '...' </dev/null`) and quote the
    remote command as one string. Without it a remote pipe can wait on your terminal forever.
 9. **The human does the steps on the TV screen** (enabling ADB debugging, accepting the "Allow
    USB debugging?" prompt). Do not retry `adb connect` in a loop while you wait for them.
+10. **Menu names differ by device.** Sticks say **Settings › My Fire TV**; Fire TV televisions say
+   **Settings › Device & Software**. Give both when you tell the user where to go.
 
 ## Part 1: set it up on a TV
 
@@ -35,33 +38,41 @@ own contract is [docs/DEBLOAT-AGENTS.md](docs/DEBLOAT-AGENTS.md).
 
 Ask, in plain words, and wait for the answers:
 
-1. "Which TV is it, and what does Settings › My Fire TV › About say for the software version?"
-   (Fire OS 6 is tested; 7 should work; 8 and non-Amazon TVs are not supported. Stop for those
-   and point to [docs/OTHER-TVS.md](docs/OTHER-TVS.md).)
+1. "Which TV is it, and what does Settings › My Fire TV › About (on a TV: Settings › Device &
+   Software › About) say for the software version?" Fire OS 6 is supported and tested; Fire OS 7
+   may work (some updates block HOME takeover; `install.sh` checks). Fire OS 5, Fire OS 8 or
+   newer (including Omni), Vega OS sticks and non-Amazon TVs are not supported: stop and point to
+   [docs/OTHER-TVS.md](docs/OTHER-TVS.md).
 2. "Which computer are we working on: Mac, Linux or Windows?" (Windows: use WSL.)
 3. Optional, for after the install: the ZIP code for the weather, when night mode should start
    and end, and which apps go in Favorites. They can also set these on the TV themselves.
 
-### Step 1: tools
+### Step 1: get the code and the tools
+
+```sh
+git clone https://github.com/Adam-Flis/dumbtv.git && cd dumbtv   # main is the branch to use
+```
 
 Check what is there before installing anything:
 
 ```sh
 adb version                  # Android Debug Bridge ...
-java -version                # 17 or newer
-ls "$ANDROID_HOME/platforms" 2>/dev/null || ls /opt/homebrew/share/android-commandlinetools/platforms
+"${JAVA_HOME:-/usr}/bin/java" -version   # 17 or newer (Homebrew's JDK is not on PATH)
+ls "$ANDROID_HOME/platforms" 2>/dev/null || ls "$(brew --prefix 2>/dev/null)/share/android-commandlinetools/platforms"
 ```
 
-`launcher/sdk.sh` looks for the SDK in `$ANDROID_HOME`, then
-`/opt/homebrew/share/android-commandlinetools`, then `~/Library/Android/sdk`, and for a JDK in
-`$JAVA_HOME`, then Homebrew's `openjdk@17`. The build needs `platforms;android-25` (Fire OS 6),
-`platforms;android-28` (Fire OS 7) and any `build-tools`. Install commands per OS are in
+`launcher/sdk.sh` looks for the SDK in `$ANDROID_HOME`, then Homebrew
+(`/opt/homebrew` or `/usr/local`)`/share/android-commandlinetools`, `~/Library/Android/sdk`,
+`~/Android/Sdk` and `~/android-sdk`; and for a JDK in `$JAVA_HOME`, then Homebrew's `openjdk@17`,
+macOS `java_home`, then the `javac` on PATH. The build needs `platforms;android-25` (Fire OS 6),
+`platforms;android-28` (Fire OS 7), any `build-tools`, and `zip`. Install commands per OS are in
 README step 2; run them only with the user's OK (they install software on their computer).
 
 ### Step 2: the user turns on ADB debugging
 
-Tell them: Settings › My Fire TV › About, press OK on the TV's name 7 times, Back, Developer
-options › ADB debugging › On. Then Settings › My Fire TV › About › Network shows the IP address.
+Tell them: Settings › My Fire TV (on a TV: Device & Software) › About, press OK on the TV's
+name 7 times, Back, Developer options › ADB debugging › On. Then the same menu › About › Network
+shows the IP address.
 
 ### Step 3: connect
 
@@ -97,12 +108,15 @@ home: dumbtv (Keeper, no accessibility; sdk 25)
 ```
 
 On Fire OS 7 it ends with `accessibility: ...tv.dumbtv.home...` and `front window: ...`.
-A first run also prints `created signing key .../release.keystore`: tell the user to keep a copy.
+A first run also prints `created signing key .../release.keystore and its password file
+.../release.keystore.pass`: tell the user to keep a private copy of both.
 
 | `install.sh` says | Cause | Do |
 |---|---|---|
 | `no TV connected` | adb lost the TV | Step 3 again. |
-| `android.jar missing` / `no build-tools` / `no JDK found` | tools missing | Step 1. |
+| `more than one device/emulator` | several adb devices | Set `ADB_SERIAL=<tv-ip>:5555` (rule 7). |
+| `error: this is not a Fire TV` / `Fire OS 5 or older` / `Fire OS 8 or newer` / `sdk 26`/`27` | unsupported device | Nothing was changed. Say so; don't set `DUMBTV_FORCE`. |
+| `android.jar missing` / `Android SDK not found` / `no build-tools` / `no JDK 17 found` / `JAVA_HOME: unbound variable` / `zip not found` | tools missing or not on PATH in this shell | Step 1 (the `export` lines from README step 2 last only for one terminal). |
 | `signed with a different key` | the TV has a build from another key | With the user's OK: `./launcher/tools/settings.sh backup`, `adb uninstall tv.dumbtv.home`, install again, `settings.sh restore`. |
 | `the Fire OS 6 home keeper did not start` | the service was refused | Run `install.sh` again once; then read `adb logcat -d \| grep -i keeper`. |
 | `Fire OS did not bind the HOME guard` | Fire OS 7 refused the accessibility service | Unsupported build: say so; `install.sh` already undid its changes. |
@@ -130,8 +144,8 @@ Easiest: the user sets them on the TV in Options (sliders button). Tell them whe
 | Want | On the TV |
 |---|---|
 | Favorites | **Add favorites** tile on first run; later end of the Favorites row › Edit favorites |
-| Weather | Options › Weather: on, then enter the ZIP code |
-| Screen saver | Options › Screen saver: start after 1-15 min, Sleep after saver 15 min-2 h, Adjust overlay |
+| Weather | Options › Weather › Weather ZIP code (saving it turns weather on) |
+| Screen saver | Options › Screen saver: starts after 10 min by default (Off, 1-15 min), Sleep after saver 15 min-2 h, Adjust overlay |
 | Night mode | Options › Night: schedule, start, end, dim |
 | Row order | Options › Home screen › Home screen layout |
 | Check everything | Options › Help: every dot green |
@@ -147,10 +161,10 @@ adb push home.conf /sdcard/Android/data/tv.dumbtv.home/files/home.conf
 
 | Key | Values (default first) |
 |---|---|
-| `frame` | screen saver start: `off`, `1`, `2`, `5`, `10`, `15` (minutes) |
+| `frame` | screen saver start: `10`, `off`, `1`, `2`, `5`, `15` (minutes) |
 | `frame.for` | Sleep after saver: `30`, `15`, `45`, `60`, `90`, `120` (minutes) |
 | `frame.clock`, `frame.weather` | corner: `bl` / `br`, `tl`, `tr`, `off` |
-| `care` | OLED screen care: `on`, `off` |
+| `care` | Burn-in protection: `on`, `off` |
 | `style` | `modern`, `regency`, `deco`, `storybook` (typeface, flourish, tile frame) |
 | `titles.color` | row titles and their flourish: `white`, `gold`, `ivory`, `rose`, `blush`, `sage`, `lavender`, `powder`, `accent` |
 | `motion` | tile motion: `lively`, `bounce`, `glow`, `shine`, `simple` |
@@ -177,9 +191,12 @@ Tell the user to turn ADB debugging off (Developer options) and give them
 
 ### Later
 
-- **Update:** ADB on, `git pull`, `adb connect`, `./launcher/install.sh`. Settings stay.
-- **Undo:** `./launcher/install.sh --undo` (Home, screensaver and sleep timer permission back to
-  Amazon), then `adb uninstall tv.dumbtv.home` if they want it gone.
+- **Update:** ADB on, `git pull`, `adb connect`, `./launcher/install.sh`. Settings stay. If they
+  downloaded a ZIP, copy `launcher/release.keystore` and `.pass` into the new folder first.
+- **Undo:** `./launcher/install.sh --undo` (Home, screensaver and the install's permissions back to
+  Amazon; Fire TV's idle timers keep their last values), then `adb uninstall tv.dumbtv.home` if
+  they want it gone. Without a computer: [launcher/GETTING-STARTED.md](launcher/GETTING-STARTED.md)
+  › Going back to Amazon's home screen for good.
 - **Home opens Amazon's home again:** run `install.sh` again.
 
 ## Part 2: change the code
@@ -223,6 +240,8 @@ MIN_SDK=25 ./launcher/build.sh                  # → launcher/build/dumbtv-home
   `adb shell dumpsys power </dev/null | grep mWakefulness` says `Dreaming` while it runs. A shell
   cannot start a dream on demand.
 - Options is not exported, so `am start` cannot open it; reach it with key presses (rule 3).
+- `input keyevent --longpress` arrives as a plain press on Fire OS 6, so "hold OK" and "hold Home"
+  can't be tested from adb; the tile menu also opens with `KEYCODE_MENU`.
 
 ### Map of the code (`launcher/src/tv/dumbtv/home/`)
 
