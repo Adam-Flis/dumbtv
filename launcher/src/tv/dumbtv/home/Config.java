@@ -279,7 +279,7 @@ final class Config {
     }
 
     /** OLED burn-in care (ScreenCare): drift, a dimmer screen saver overlay, black before sleep. */
-    static final Choice CARE = new Choice("care", "Screen care (OLED)", "on",
+    static final Choice CARE = new Choice("care", "Burn-in protection", "on",
             new String[] {"off", "on"}, new String[] {"Off", "On"});
 
     static final Choice[] CHOICES = {ANTENNA, ACCENT, STYLE, TILES, TEXT, TITLES, TITLE_COLOR, MOTION, BACKGROUND, CLOCK, LABELS, INPUTS, DIM, ROTATE,

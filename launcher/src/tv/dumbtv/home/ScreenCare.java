@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 
 /**
- * Burn-in care for OLED TVs (Options › Screen saver › Screen care): the home screen and the
+ * Burn-in care for OLED TVs (Options › Screen saver › Burn-in protection): the home screen and the
  * screen saver's clock and weather drift a couple of pixels every few minutes, the screen
  * saver's text is drawn a little dimmer, and when the screen saver ends the screen goes black
  * until the TV sleeps. Everything here hangs off Config.CARE.

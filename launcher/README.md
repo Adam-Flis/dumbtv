@@ -103,7 +103,7 @@ The technical reference for the home screen in this folder. To set it up, read t
   the home screen runs the same screen saver itself, and apps follow Fire TV's own timers.
   Pictures come from `photos/` next to `home.conf` (`tools/push-photos.sh`), or the bundled ones
   (`assets/photos/CREDITS.txt`).
-- **Screen care (OLED)** (Options › Screen saver, on by default): the home screen and the screen
+- **Burn-in protection** (was "Screen care (OLED)"; Options › Screen saver, on by default): the home screen and the screen
   saver's clock and weather move up to 2 dp to one of nine spots every 3 minutes, the screen
   saver's text is drawn at 85 % brightness, and when the home screen's own screen saver ends the
   screen goes black until the TV sleeps.
