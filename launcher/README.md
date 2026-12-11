@@ -89,7 +89,7 @@ The technical reference for the home screen in this folder. To set it up, read t
   dim) or with the top bar's button until the schedule's next change. No screen saver at night.
 - **Screen saver, everywhere:** photos cross-fade every 20 s under the clock and the weather,
   each in any corner or hidden (Options › Screen saver › Adjust overlay). Options › Screen saver
-  sets when it starts (Off, 1-15 min) and **Sleep after saver** (15 min-2 h, then the TV sleeps).
+  sets when it starts (10 min by default; Off, 1-15 min) and **Sleep after saver** (15 min-2 h, then the TV sleeps).
   With the WRITE_SECURE_SETTINGS grant it is Fire TV's own screensaver (`FrameDream`), so it also
   starts over a paused app, and `SystemSaver` keeps Fire TV's timers in step with Options:
 
@@ -112,7 +112,8 @@ The technical reference for the home screen in this folder. To set it up, read t
   on. **Options › Help** shows green or amber checks (Home button, Sleep timer, Screen saver in
   apps, Internet, Weather; OK on an amber one explains the fix) and a remote-button guide.
 - **Weather** (off by default) from [Open-Meteo](https://open-meteo.com): no account, no key, only
-  the coordinates are sent. Enter a ZIP code; when several countries share it, pick the town. The
+  the coordinates are sent. Options › Weather › Weather ZIP code (always shown; saving a ZIP turns
+  weather on); when several countries share it, pick the town. The
   forecast refreshes every 30 minutes and is hidden if it could not be refreshed for 3 hours.
 - **Tools for your computer** (`tools/`): `push-photos.sh <folder>` resizes photos to 1080p and
   sends them (`--replace`, `--list`, `--clear`); `settings.sh backup|restore|list` keeps copies of
@@ -244,12 +245,14 @@ MIN_SDK=25 ./launcher/build.sh      # → launcher/build/dumbtv-home.apk (Fire O
 ./launcher/install.sh               # build for the connected TV and install
 ```
 
-On Linux set `JAVA_HOME` and `ANDROID_HOME`; the defaults are Homebrew's paths. `build.sh`
-creates `launcher/release.keystore` on its first run. Keep it: Android only accepts an update
-signed with the same key.
+`sdk.sh` finds the SDK and JDK in `ANDROID_HOME`/`JAVA_HOME`, Homebrew (Apple silicon or Intel),
+`~/Library/Android/sdk`, `~/Android/Sdk`, `~/android-sdk` and the `javac` on PATH. `build.sh`
+creates `launcher/release.keystore` and a random password in `release.keystore.pass` on its first
+run (`DUMBTV_KEYPASS` overrides; keys made before the .pass file use the old fixed default). Keep
+both: Android only accepts an update signed with the same key.
 
 ## Releases
 
 This fork has no prebuilt release: `install.sh` always builds. `install.sh --release` installs
-upstream's prebuilt APK (Fire OS 7/8, checksum-pinned in `version.env`), which has none of this
+upstream's prebuilt APK (Fire OS 7, checksum-pinned in `version.env`), which has none of this
 fork's features and a different signing key.

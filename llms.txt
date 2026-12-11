@@ -2,12 +2,14 @@
 
 > A home screen (launcher) for Amazon Fire TV, set up over ADB from a computer without root:
 > your apps and HDMI inputs, a sleep timer, night mode, weather, and a photo screen saver that
-> also runs over paused apps, with OLED burn-in care. Plain Java, no libraries. Tested on Fire
-> OS 6 (Android 7.1); Fire OS 7 should work; Fire OS 8 and non-Amazon TVs are not supported.
+> also runs over paused apps, with burn-in protection. Plain Java, no libraries. Tested on Fire
+> OS 6 (Android 7.1); Fire OS 7 may work; Fire OS 5, Fire OS 8+ and non-Amazon TVs are not
+> supported (install.sh refuses them). Clone the default branch, main.
 > A fork of humblemuzzu/dumbtv; upstream's debloat scripts are kept but are not part of the setup.
 
 Agents: read `AGENTS.md`, ask the user which TV and computer they have, then run
-`./launcher/install.sh` and verify with the commands in AGENTS.md. Never run `scripts/all.sh`
+`./launcher/install.sh` (with `ADB_SERIAL=<tv-ip>:5555` if adb sees several devices) and verify
+with the commands in AGENTS.md. Never run `scripts/all.sh`
 or `scripts/debloat.sh` on a Fire OS 6 television.
 
 ## Docs
