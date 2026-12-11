@@ -68,12 +68,12 @@ this to the quick screen instead: ▲ ▼ change channel, OK lists the channels 
 4. **Everything is stuck:** restart the TV. Open the gear button, then Device & Software, then Restart. Or unplug the TV for 10 seconds.
 5. **You need Amazon's own home screen** (to buy or rent something, for example): go to Options › More › Amazon home screen. Press Home to come back.
 
-6. **The home screen keeps flashing or closing:** hold Home for 3 seconds and choose Settings. Go to Applications › Manage Installed Applications › dumbtv home › Force stop. Amazon's home screen shows until the TV restarts.
+6. **The home screen keeps flashing or closing:** hold Home for 3 seconds and choose Settings. Go to **Applications**, find **dumbtv** in the list, and choose **Force stop**. Amazon's home screen shows until the TV restarts.
 
 Still stuck? Call whoever set up the TV. The settings live on the TV, so nothing is lost if it restarts.
 
 ### Going back to Amazon's home screen for good (no computer needed)
 
 1. Open Options (the sliders button at the top of the home screen), then More › **Remove sleep timer permission** › Remove. The TV won't let the app be uninstalled until you do this.
-2. Hold Home for 3 seconds and choose **Settings**. Go to **Applications › Manage Installed Applications › dumbtv home › Uninstall**. Amazon's home screen comes back.
-3. Last resort, if nothing else works: **Settings › My Fire TV › Reset to Factory Defaults** (on some TVs it's under Device & Software). This erases everything on the TV: afterwards you sign in to Amazon and your apps again.
+2. Hold Home for 3 seconds and choose **Settings**. Go to **Applications**, find **dumbtv** in the list, and choose **Uninstall**. Amazon's home screen comes back.
+3. Last resort, if nothing else works: **Settings › Device & Software › Reset to Factory Defaults** (called **My Fire TV** on some Fire TVs). This erases everything on the TV: afterwards you sign in to Amazon and your apps again.
