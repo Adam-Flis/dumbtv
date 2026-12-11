@@ -87,8 +87,6 @@ public final class Home extends Activity {
     private LinearLayout moveHint;
     private int netColor = Ui.GOOD;
     private final java.util.Map<TextView, String> chipLabels = new java.util.HashMap<>();
-    /** Short names every top-bar button shows while the focus is anywhere in the bar. */
-    private final java.util.Map<TextView, String> chipNames = new java.util.HashMap<>();
     private ConnectivityManager cm;
     private WifiManager wifi;
 
@@ -702,16 +700,15 @@ public final class Home extends Activity {
         bar.setClipToPadding(false);
         // No LayoutTransition here: with system animations off (this TV) it can leave a button at
         // its old width for a moment when focus moves quickly, so buttons resize at once.
-        bar.addView(chip(Icons.INPUT, "Inputs  \u25BE", "Inputs", this::inputsMenu));
-        net = chip(Icons.WIFI, "", "Wi-Fi", v -> openWifi());
+        bar.addView(chip(Icons.INPUT, "Inputs  \u25BE", this::inputsMenu));
+        net = chip(Icons.WIFI, "", v -> openWifi());
         bar.addView(net);
-        nightChip = chip(Icons.NIGHT, "Night mode", "Night", v -> toggleNight());
+        nightChip = chip(Icons.NIGHT, "Night mode", v -> toggleNight());
         bar.addView(nightChip);
-        sleepChip = chip(Icons.TIMER, "Sleep timer", "Sleep timer", this::sleepMenu);
+        sleepChip = chip(Icons.TIMER, "Sleep timer", this::sleepMenu);
         bar.addView(sleepChip);
-        bar.addView(chip(Icons.SLIDERS, "Options", "Options", v -> startActivity(new Intent(this, Options.class))));
-        // "TV settings", not "Settings": next to Options it must be clear this is Fire TV's own
-        bar.addView(chip(Icons.GEAR, "TV settings  \u25BE", "TV settings", this::settingsMenu));
+        bar.addView(chip(Icons.SLIDERS, "Options", v -> startActivity(new Intent(this, Options.class))));
+        bar.addView(chip(Icons.GEAR, "Settings  \u25BE", this::settingsMenu));
         top.addView(bar, new LinearLayout.LayoutParams(WRAP, WRAP));
         head.addView(top, new LinearLayout.LayoutParams(MATCH, WRAP));
 
@@ -924,11 +921,10 @@ public final class Home extends Activity {
         return best;
     }
 
-    private TextView chip(int icon, String label, String name, View.OnClickListener click) {
+    private TextView chip(int icon, String label, View.OnClickListener click) {
         TextView v = Ui.text(this, 15, Ui.TEXT, Ui.MEDIUM);
         v.setTag(icon);
         chipLabels.put(v, label);
-        chipNames.put(v, name);
         v.setGravity(Gravity.CENTER);
         v.setMinHeight(dp(44));
         v.setFocusable(true);
@@ -937,8 +933,6 @@ public final class Home extends Activity {
         v.setOnFocusChangeListener((view, has) -> {
             view.animate().scaleX(has ? 1.06f : 1f).scaleY(has ? 1.06f : 1f).setDuration(110).start();
             chipIcon((TextView) view);
-            // after the focus has settled: entering or leaving the bar opens or closes every name
-            view.post(this::barNames);
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(WRAP, WRAP);
         lp.leftMargin = dp(10);
@@ -947,42 +941,16 @@ public final class Home extends Activity {
         return v;
     }
 
-    /** True while the focus is on a top-bar button. */
-    private boolean barFocused() {
-        for (TextView c : chips) if (c.isFocused()) return true;
-        return false;
-    }
-
     /**
-     * Every button's name shows while the focus is in the top bar, so the buttons can be told
-     * apart (Options vs TV settings) without stepping onto each one. The greeting on the same
-     * line steps aside to make room. Large text keeps names to the focused button only: six
-     * names don't fit on the line then.
-     */
-    private boolean barOpen() {
-        return Ui.scale <= 1.05f && barFocused();
-    }
-
-    private void barNames() {
-        boolean open = barOpen();
-        for (TextView c : chips) chipIcon(c);
-        if (greeting != null) greeting.setVisibility(open ? View.INVISIBLE : View.VISIBLE);
-    }
-
-    /**
-     * Top-bar button: icon only, its short name while the focus is in the bar, and its full name
-     * (with status) while focused. The icon turns dark on a light accent; the Wi-Fi icon always
-     * shows its status color.
+     * Top-bar button: icon only, and the name next to it while focused. The icon turns dark on a
+     * light accent; the Wi-Fi icon always shows its status color.
      */
     private void chipIcon(TextView v) {
         if (!(v.getTag() instanceof Integer)) return;
         // a running sleep timer keeps its button open with the minutes left, so it is always visible
         int sleepLeft = v == sleepChip ? Sleep.left(cfg) : 0;
-        boolean all = barOpen();
-        boolean open = v.isFocused() || sleepLeft > 0 || all;
-        String label = v.isFocused() ? chipLabels.get(v)
-                : sleepLeft > 0 ? sleepLeft + " min"
-                : all ? chipNames.get(v) : chipLabels.get(v);
+        boolean open = v.isFocused() || sleepLeft > 0;
+        String label = sleepLeft > 0 && !v.isFocused() ? sleepLeft + " min" : chipLabels.get(v);
         v.setText(open ? label : "");
         v.setContentDescription(label);
         v.setCompoundDrawablePadding(open ? dp(8) : 0);
