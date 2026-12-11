@@ -104,8 +104,9 @@ public final class Options extends Activity {
         list.addView(choice(Config.CLOCK));
 
         int weather = section("Weather", Icons.PARTLY);
+        // the ZIP row shows even while weather is off: saving a ZIP turns weather on (lookUp)
+        list.addView(cityRow());
         list.addView(choice(Config.WEATHER));
-        list.addView(only(cityRow(), weatherOn));
         list.addView(only(choice(Config.UNITS), weatherOn));
         list.addView(only(choice(Config.W_DETAIL), weatherOn));
 
@@ -402,13 +403,13 @@ public final class Options extends Activity {
     /** "Weather city": typed once, looked up on Open-Meteo, saved with its coordinates. */
     private View cityRow() {
         LinearLayout row = row();
-        row.addView(label("Weather city"), new LinearLayout.LayoutParams(0, WRAP, 1f));
+        row.addView(label("Weather ZIP code"), new LinearLayout.LayoutParams(0, WRAP, 1f));
         TextView value = Ui.text(this, 16, Ui.MUTED, Ui.MEDIUM);
         row.addView(value);
         row.setOnClickListener(v -> askCity());
         row.setOnKeyListener(this::leftToNav);
         refreshers.add(() -> {
-            value.setText(cfg.get(Weather.PLACE, "Not set") + "  \u203A");
+            value.setText(cfg.get(Weather.PLACE, "Set it up") + "  \u203A");
             style(row);
         });
         return row;
