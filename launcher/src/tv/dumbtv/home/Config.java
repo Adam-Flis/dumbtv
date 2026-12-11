@@ -243,7 +243,9 @@ final class Config {
             new String[] {"full", "simple", "today", "minimal"},
             new String[] {"Everything", "Next hours", "Today", "Temperature"});
 
-    static final Choice FRAME = new Choice("frame", "Screen saver", "off",
+    // 10 min by default: with the saver Off, Fire TV is told to sleep after only 5 idle minutes
+    // (SystemSaver.NO_SAVER_SLEEP_MIN), which turns a paused show off quickly
+    static final Choice FRAME = new Choice("frame", "Screen saver", "10",
             new String[] {"off", "1", "2", "5", "10", "15"},
             new String[] {"Off", "1 min", "2 min", "5 min", "10 min", "15 min"});
     /** Where the screen saver shows the clock and the weather: a corner, or hidden. */
