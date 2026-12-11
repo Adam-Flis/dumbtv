@@ -25,6 +25,7 @@ sh_() { adb_ shell "$@" </dev/null; }
 installed() { sh_ pm path "$1" 2>/dev/null | grep -q '^package:'; }
 
 mode=build
+ARG=${1:-}
 case ${1:-} in
   ""|--build) ;;
   --release) mode=release ;;
@@ -119,8 +120,8 @@ case $dev_sdk in ''|*[!0-9]*) dev_sdk=28 ;; esac
 # Stop before changing any setting anywhere else. DUMBTV_FORCE=1 skips this check.
 unsupported() {
   echo "error: $1" >&2
-  echo "  nothing was changed on the TV. See README.md › Which TVs work." >&2
-  echo "  (to install anyway, at your own risk: DUMBTV_FORCE=1 $0 ${1:-})" >&2
+  echo "  nothing was changed on the TV. See README.md › Will it work on my TV?" >&2
+  echo "  (to install anyway, at your own risk: DUMBTV_FORCE=1 $0 $ARG)" >&2
   exit 1
 }
 if [[ ${DUMBTV_FORCE:-} != 1 ]]; then
