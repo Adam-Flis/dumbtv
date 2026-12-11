@@ -158,8 +158,8 @@ public final class Options extends Activity {
         TextView about = Ui.text(this, 13, Ui.FAINT, Ui.MEDIUM);
         about.setLineSpacing(0, 1.4f);
         about.setPadding(dp(16), dp(28), 0, 0);
-        about.setText("Settings: " + cfg.dir + "/" + Config.FILE
-                + "\nYour photos: " + PhotoFrame.FOLDER + "/   \u00B7   Wallpapers: " + Config.WALLPAPERS + "/"
+        // plain words for the viewer; the file paths are in README.md for whoever set the TV up
+        about.setText("Your settings are saved on this TV."
                 + "\nInternet only for weather. No tracking, no ads.");
         list.addView(about);
 
