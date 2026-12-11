@@ -90,11 +90,11 @@ final class Tile extends View {
         inner.setColor(Ui.TEXT);
         inner.setTypeface(Ui.MEDIUM);
         inner.setTextAlign(Paint.Align.CENTER);
-        inner.setTextSize(Ui.dp(c, (app ? 14 : 17) * Ui.scale));
+        inner.setTextSize(Ui.dp(c, (app ? 15 : 17) * Ui.scale));
         under.setColor(Ui.TEXT);
         under.setTypeface(Ui.MEDIUM);
         under.setTextAlign(Paint.Align.CENTER);
-        under.setTextSize(Ui.dp(c, 13 * Ui.scale));
+        under.setTextSize(Ui.dp(c, 15 * Ui.scale));
 
         setFocusable(true);
         setClickable(true);

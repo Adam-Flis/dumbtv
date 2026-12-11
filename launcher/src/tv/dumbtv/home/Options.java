@@ -155,7 +155,7 @@ public final class Options extends Activity {
                 () -> cfg.get(Weather.PLACE, "On"), "Off", () -> openSection(weather)));
         list.addView(action("Remote guide", () -> Help.remote(this)));
 
-        TextView about = Ui.text(this, 13, Ui.FAINT, Ui.MEDIUM);
+        TextView about = Ui.text(this, 15, Ui.MUTED, Ui.MEDIUM);
         about.setLineSpacing(0, 1.4f);
         about.setPadding(dp(16), dp(28), 0, 0);
         // plain words for the viewer; the file paths are in README.md for whoever set the TV up
@@ -581,7 +581,7 @@ public final class Options extends Activity {
      */
     private int section(String name, int icon) {
         boolean first = headers.isEmpty();
-        TextView v = Ui.text(this, 14, Ui.MUTED, Ui.MEDIUM);
+        TextView v = Ui.text(this, 15, Ui.MUTED, Ui.MEDIUM);
         v.setText(name.toUpperCase(java.util.Locale.ROOT));
         v.setLetterSpacing(0.12f);
         v.setPadding(dp(16), dp(first ? 4 : 38), 0, dp(10));

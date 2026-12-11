@@ -243,7 +243,7 @@ final class Ui {
         Context c = bar.getContext();
         bar.removeAllViews();
         for (int i = 0; i + 1 < pairs.length; i += 2) {
-            TextView key = text(c, 13, TEXT, MEDIUM);
+            TextView key = text(c, 15, TEXT, MEDIUM);
             key.setText(pairs[i]);
             key.setPadding(dp(c, 10), dp(c, 4), dp(c, 10), dp(c, 5));
             GradientDrawable cap = round(RULE, dp(c, 8));

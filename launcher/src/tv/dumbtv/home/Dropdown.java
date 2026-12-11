@@ -35,7 +35,7 @@ final class Dropdown {
 
     /** Small spaced capitals at the top. */
     Dropdown heading(String text) {
-        TextView head = Ui.text(c, 14, Ui.MUTED, Ui.MEDIUM);
+        TextView head = Ui.text(c, 15, Ui.MUTED, Ui.MEDIUM);
         head.setLetterSpacing(0.08f);
         head.setPadding(dp(16), dp(4), dp(16), dp(4));
         head.setText(text);

@@ -44,7 +44,7 @@ final class WeatherHeader {
         details.setPadding(dp(14), 0, 0, 0);
         sky = Ui.text(c, 15, Ui.TEXT, Ui.MEDIUM);
         sky.setSingleLine();
-        feels = Ui.text(c, 14, Ui.MUTED, Ui.MEDIUM);
+        feels = Ui.text(c, 15, Ui.MUTED, Ui.MEDIUM);
         feels.setSingleLine();
         feels.setPadding(0, dp(5), 0, 0);
         details.addView(sky);
@@ -57,7 +57,7 @@ final class WeatherHeader {
         column.setPadding(dp(24), 0, 0, 0);
         // its own width (a vertical LinearLayout would give it the widest sibling's and clip it)
         column.addView(now, new LinearLayout.LayoutParams(WRAP, WRAP));
-        sunLine = Ui.text(c, 14, Ui.MUTED, Ui.MEDIUM);
+        sunLine = Ui.text(c, 15, Ui.MUTED, Ui.MEDIUM);
         sunLine.setSingleLine();
         sunLine.setPadding(dp(2), dp(10), 0, 0);
         sunLine.setVisibility(View.GONE);
@@ -154,7 +154,7 @@ final class WeatherHeader {
             LinearLayout cell = new LinearLayout(c);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER_HORIZONTAL);
-            TextView at = Ui.text(c, 13, Ui.MUTED, Ui.MEDIUM);
+            TextView at = Ui.text(c, 15, Ui.MUTED, Ui.MEDIUM);
             at.setText(h.at);
             View hourIcon = new View(c);
             hourIcon.setBackground(Icons.of(Icons.forCode(h.code, h.day), dp(24), 0));
@@ -163,7 +163,7 @@ final class WeatherHeader {
             ilp.bottomMargin = dp(4);
             TextView t = Ui.text(c, 16, Ui.TEXT, Ui.MEDIUM);
             t.setText(h.temp + "°");
-            TextView rain = Ui.text(c, 12, Ui.MUTED, Ui.MEDIUM);
+            TextView rain = Ui.text(c, 15, Ui.MUTED, Ui.MEDIUM);
             rain.setPadding(0, dp(2), 0, 0);
             rain.setText(h.rain >= 20 ? h.rain + "%" : "");
             rain.setVisibility(anyRain ? View.VISIBLE : View.GONE);
