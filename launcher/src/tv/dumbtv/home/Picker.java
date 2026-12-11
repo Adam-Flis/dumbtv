@@ -52,7 +52,18 @@ public final class Picker extends Activity {
         FrameLayout root = new FrameLayout(this);
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {
             Ui.mix(accent, Config.APP_BASE, 0.78f), Config.APP_BASE, Config.APP_BASE}));
-        ScrollView scroll = new Ui.SoundScroll(this);
+        // the key bar floats over the bottom of the grid: scroll far enough that the focused
+        // tile (and its name) clears it, and keep a little room above for the focus lift
+        int keysRoom = dp(28 + 64 + 16);
+        ScrollView scroll = new Ui.SoundScroll(this) {
+            @Override
+            protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
+                android.graphics.Rect room = new android.graphics.Rect(r);
+                room.top -= dp(24);
+                room.bottom += keysRoom;
+                return super.computeScrollDeltaToGetChildRectOnScreen(room);
+            }
+        };
         scroll.setFocusable(false);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setClipChildren(false);
@@ -62,7 +73,7 @@ public final class Picker extends Activity {
         column.setClipChildren(false);
         column.setClipToPadding(false);
         int edge = dp(56);
-        column.setPadding(edge, dp(40), edge, dp(110));
+        column.setPadding(edge, dp(40), edge, keysRoom);
         scroll.addView(column);
 
         TextView title = Ui.text(this, 32, Ui.TEXT, Ui.LIGHT);
