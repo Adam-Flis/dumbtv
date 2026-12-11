@@ -678,9 +678,10 @@ public final class Home extends Activity {
         head.setClipToPadding(false);
         head.setPadding(dp(56), 0, dp(56), 0);
 
-        LinearLayout top = new LinearLayout(this);
-        // the greeting sits on the bottom edge of the top-bar line, right above the time
-        top.setGravity(Gravity.BOTTOM);
+        // The greeting and the top bar share a line but are laid out independently (one pinned
+        // left, one right), so a button opening to show its name can't resize or move anything
+        // else. Both sit on the line's bottom edge, right above the time.
+        FrameLayout top = new FrameLayout(this);
         top.setClipChildren(false);
         top.setClipToPadding(false);
         // the greeting in the Style's face: Regency in italics like a calling card, Art Deco in
@@ -693,7 +694,8 @@ public final class Home extends Activity {
             greeting.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 24 * Ui.scale);
         }
         greeting.setPadding(dp(3), 0, 0, 0);
-        top.addView(greeting, new LinearLayout.LayoutParams(0, WRAP, 1f));
+        greeting.setSingleLine();
+        top.addView(greeting, new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM | Gravity.START));
         bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setClipChildren(false);
@@ -709,7 +711,7 @@ public final class Home extends Activity {
         bar.addView(sleepChip);
         bar.addView(chip(Icons.SLIDERS, "Options", v -> startActivity(new Intent(this, Options.class))));
         bar.addView(chip(Icons.GEAR, "Settings  \u25BE", this::settingsMenu));
-        top.addView(bar, new LinearLayout.LayoutParams(WRAP, WRAP));
+        top.addView(bar, new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM | Gravity.END));
         head.addView(top, new LinearLayout.LayoutParams(MATCH, WRAP));
 
         // clock, current weather and the next hours share one line, centered on each other
