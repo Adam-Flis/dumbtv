@@ -856,11 +856,29 @@ public final class Home extends Activity {
         return null;
     }
 
-    /** The focused tile's name, large above the rows (App names = At top). */
+    /** Times the tile menu must be opened before its hint stops showing. */
+    private static final int MENU_HINT_UNTIL = 3;
+    private static final String MENU_USED = "menu.used";
+
+    /**
+     * The focused tile's name, large above the rows (App names = At top). Until the tile menu has
+     * been used a few times, a quiet "☰ More options" follows the name: hold OK and ☰ are
+     * otherwise invisible on the home screen.
+     */
     private void showFocusName(View now) {
         boolean top = "focus".equals(cfg.get(Config.LABELS));
         if (now instanceof Tile && top) {
-            focusName.setText(((Tile) now).title());
+            Tile t = (Tile) now;
+            CharSequence name = t.title();
+            if (!Catalog.special(t.item) && menuUses() < MENU_HINT_UNTIL) {
+                android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(name);
+                int from = b.length();
+                b.append("     \u2630  More options");
+                b.setSpan(new android.text.style.RelativeSizeSpan(0.6f), from, b.length(), 0);
+                b.setSpan(new android.text.style.ForegroundColorSpan(Ui.MUTED), from, b.length(), 0);
+                name = b;
+            }
+            focusName.setText(name);
             focusName.setVisibility(View.VISIBLE);
         } else {
             focusName.setVisibility(top ? View.INVISIBLE : View.GONE);
@@ -1596,11 +1614,22 @@ public final class Home extends Activity {
     private static final String MOVE = "Move", RENAME = "Rename", HIDE = "Hide", INFO = "App info",
             FAV_ADD = "Add to Favorites", FAV_REMOVE = "Remove from Favorites";
 
+    private int menuUses() {
+        try {
+            return Integer.parseInt(cfg.get(MENU_USED, "0"));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     private void menu(Tile t) {
         if (Catalog.special(t.item)) {
             open(t);
             return;
         }
+        // the "☰ More options" hint has done its job after a few uses
+        int used = menuUses();
+        if (used < MENU_HINT_UNTIL) cfg.set(MENU_USED, String.valueOf(used + 1));
         List<String> actions = new ArrayList<>();
         if (Catalog.FAVS.equals(t.kind)) {
             actions.add(MOVE);
